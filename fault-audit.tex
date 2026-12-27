@@ -1,0 +1,109 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,xcolor,graphicx}
+\usepackage[margin=0.96in,top=0.85in,bottom=0.93in,footskip=0.48in]{geometry}
+\definecolor{ink}{HTML}{132F41}
+\definecolor{sea}{HTML}{006B64}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+pdftitle={Limits of Label Voting for Robot Screwdriving Fault Diagnosis},
+pdfauthor={Riza Mohamed T}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\vspace{5pt}{\sffamily\bfseries\large\color{ink}#1}\par\nobreak}
+\newcommand{\topline}[1]{{\small\sffamily\bfseries\color{sea} KINETIC\quad /\quad TECHNICAL REPORT\hfill #1}\par\vspace{-7pt}{\color{sea}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\repo}{https://github.com/rizamohamedt/kinetic-fault-audit}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont Limits of Label Voting for Robot\\Screwdriving Fault Diagnosis\par}
+{\large Riza Mohamed T}\par
+{\small\sffamily\color{sea} KINETIC TECHNICAL REPORT \quad / \quad 27 DECEMBER 2026}\par
+\vspace{-7pt}{\color{sea}\rule{\linewidth}{0.65pt}}
+\head{Abstract}
+Can a better voting rule meet a target of 92 correct fault diagnoses with at most three false alarms? On 376 previously evaluated robot cycles from AURSAD, five Kinetic classifiers produce just 15 distinct combinations of final labels. Grouping cycles by these combinations gives an exact upper bound for any deterministic rule that sees only the five labels. Even with access to the true labels when choosing the rule, the maximum is 74 of 106 faults at three false alarms. Reaching 92 requires at least 14 false alarms on the 270 normal cycles. One group explains much of the trade-off. All five classifiers report a missing screw on 50 cycles, including 47 missing screws, one damaged screw and two normal cycles. Further gains at the stated budget require information that separates cycles within these groups.
+
+\head{1\quad What the five classifiers see}
+AURSAD records a UR3e robot driving screws with an OnRobot screwdriver at 100 Hz [1, 2]. This study uses the published Kinetic predictions [3] for completed cycles. The decision is one of four labels. A wrong fault type counts as a failed diagnosis. Only a fault label on a normal cycle counts as a false alarm.
+
+Kinetic groups exact duplicates of the sensor inputs and excludes ambiguous duplicates and the lone remaining damaged-thread example. Within each class, it reserves the final quarter by episode ID, rounded up, and separates training from evaluation by five cycles. The split contains 1,103 training, 20 gap and 376 evaluation cycles. The three-alarm budget and 92-diagnosis target come from Kinetic [3].
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & Damage & Extra part & Missing & Exact & False alarms\\
+Rule & /34 & /23 & /49 & /106 & /270 \\ \midrule
+Phase &26&16&49&91&17\\
+Kernel &23&16&49&88&9\\
+Temporal &3&13&47&63&7\\
+Knot &3&11&48&62&5\\
+Trio &3&12&48&63&4\\ \midrule
+Majority (at least 3) &5&13&48&66&7\\
+Unanimity (all 5) &1&11&47&59&4\\
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\textbf{Table 1.} Correct fault labels and false alarms from the same cycles. The two voting rules return normal unless one fault type receives the required number of votes.}
+
+The classifiers share information. Kernel blends support-vector scores with Phase, and Trio uses Kernel, Phase and Knot [3]. Agreement therefore cannot be interpreted as five independent measurements.
+\newpage
+\topline{METHOD}
+\head{2\quad An exact bound from the joint predictions}
+Following the idea of grouping classifier decisions by their joint outputs [4], let $s$ denote the ordered labels from Phase, Kernel, Temporal, Knot and Trio. A deterministic function of $s$ must return one answer for every cycle in its group. Table 2 accounts for every cycle. For instance, the first row includes ten faults that unanimous agreement on normal conceals.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.09}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Observed truth}&\multicolumn{2}{c}{If alerted}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-7}
+Pattern & Normal & Damage & Extra & Missing & Cost & Best gain\\ \midrule
+\texttt{NNNNN}&253&5&5&0&253&5\\
+\texttt{MMMMM}&2&1&0&47&2&47\\
+\texttt{DDNNN}&0&18&2&0&0&18\\
+\texttt{EEEEE}&2&0&11&0&2&11\\
+\texttt{ENNNN}&7&2&0&0&7&2\\
+\texttt{EENNN}&1&0&3&0&1&3\\
+\texttt{DNNNN}&1&3&0&0&1&3\\
+\texttt{EEENN}&2&0&1&0&2&1\\
+\texttt{DDDNN}&1&2&0&0&1&2\\
+\texttt{DDNDD}&0&2&0&0&0&2\\
+\texttt{EEENE}&0&0&1&0&0&1\\
+\texttt{DDDDD}&0&1&0&0&0&1\\
+\texttt{MMNMM}&0&0&0&1&0&1\\
+\texttt{MMNNN}&0&0&0&1&0&1\\
+\texttt{DDNEN}&1&0&0&0&1&0\\ \midrule
+Total&270&34&23&49&270&98\\
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\textbf{Table 2.} N denotes normal, D damaged screw, E extra part and M missing screw. Cost counts false alarms. Gain counts exact fault diagnoses. Each row permits any of the four outputs, including a label no classifier predicted.}
+
+\head{The optimization}
+For group $i$, let $c_i$ be its normal count and $v_i$ the largest of its three fault counts. Returning normal costs zero and earns zero. Any fault output costs $c_i$, so choosing the most frequent fault earns the largest possible gain $v_i$ at that cost. The maximum number of exact diagnoses from the first $i$ groups under budget $b$ is
+\[
+F_i(b)=\max\{F_{i-1}(b),\; v_i+F_{i-1}(b-c_i)\}.
+\]
+Start with $F_0(b)=0$ and omit the second term when $c_i>b$. The two terms exhaust the options for each group, which proves the bound by induction. Choosing the maximizing option in each step attains it on these data. A separate enumeration of feasible group subsets reproduced every value for budgets zero through 17.
+\newpage
+\topline{RESULTS}
+\head{3\quad Where the alarm budget goes}
+At zero false alarms the six groups containing only faulty cycles yield 24 correct diagnoses. Spending two alarms on \texttt{MMMMM} adds 47. Either \texttt{DNNNN} or \texttt{EENNN} adds another three for the last alarm. This gives $24+47+3=74$. The two solutions favor different faults, even though their totals agree.
+
+\begin{center}
+\includegraphics[width=0.98\linewidth]{frontier.pdf}
+\end{center}
+{\small\textbf{Figure 1.} Each dot gives the highest number of correct fault labels possible at that integer alarm budget. The first budget at which the bound reaches 92 is 14.}
+
+A fourth alarm lets the rule assign both unanimous fault groups, \texttt{MMMMM} and \texttt{EEEEE}, to their majority truth. Together with the six zero-cost groups this gives 82 diagnoses. Unanimity alone yields only 59 at the same cost. Most of the gap comes from \texttt{DDNNN}, where just two votes for damage identify 18 damaged screws without a false alarm.
+
+\head{4\quad Does knowing which model voted help?}
+On these cycles, each of the 15 patterns also has a distinct histogram of votes. Removing model identity while retaining counts for all four classes leaves the bound unchanged. Removing entire outputs has a different effect. Across all 31 nonempty subsets of the five classifiers, the best three-alarm bounds for one through five outputs are 51, 72, 73, 74 and 74. Kernel and Knot alone reach the two-output bound.
+
+\head{5\quad Scope and next test}
+These ceilings use evaluation labels to choose the best mapping. They say nothing about how well a learned mapping would transfer to another session. Kinetic reused the split across model iterations, and episode ordering does not guarantee independent sessions. A useful next test is to retain continuous scores for the unanimous missing-screw group and evaluate a rule fixed on training data against a separate recording session.
+\head{References and reproducibility}
+{\small
+[1] B. Leporowski, D. Tola, C. Hansen and A. Iosifidis. \href{https://arxiv.org/abs/2102.01409}{AURSAD: Universal Robot Screwdriving Anomaly Detection Dataset}. arXiv:2102.01409, 2021.\par
+[2] Same authors. \href{https://doi.org/10.5281/zenodo.4559556}{AURSAD v1.1}, Zenodo, 2021. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Labels grouped with derived predictions via the \href{https://huggingface.co/datasets/Forgis/FactoryNet/tree/3bea3cfc10545d898604f93170108576fd46d518/data}{FactoryNet conversion} used by Kinetic.\par
+[3] Riza Mohamed T. \href{https://github.com/rizamohamedt/kinetic/tree/5a5d8894067be5e667ab656997c3273d9aa8b311/diagnosis/aursad}{Kinetic: Physical fault diagnosis on a UR3e}, revision 5a5d889, 2026. \href{\repo}{Audit code and numerical results}.\par
+[4] Y. S. Huang and C. Y. Suen. \href{https://doi.org/10.1109/34.368145}{A method of combining multiple experts for the recognition of unconstrained handwritten numerals}. IEEE TPAMI 17(1), 90--94, 1995.}
+\end{document}

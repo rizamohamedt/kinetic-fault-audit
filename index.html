@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Limits of Label Voting for Robot Screwdriving Fault Diagnosis</title>
+<meta name="citation_title" content="Limits of Label Voting for Robot Screwdriving Fault Diagnosis">
+<meta name="citation_author" content="Riza Mohamed T">
+<meta name="citation_publication_date" content="2026/12/27">
+<meta name="citation_pdf_url" content="https://rizamohamedt.github.io/kinetic-fault-audit/fault-audit.pdf">
+<meta name="description" content="A retrospective bound on fault diagnosis using five Kinetic classifiers and 376 AURSAD robot screwdriving cycles.">
+<style>
+body{margin:6vh auto;max-width:730px;padding:1.4em;color:#132f41;font:18px/1.56 Georgia,serif}
+h1{font: bold clamp(32px,6vw,48px)/1.08 system-ui;letter-spacing:-.04em;margin:20px 0}
+header,h2,nav,figcaption{font:600 15px/1.5 system-ui}header,h2,a{color:#006b64}
+header{border-top:3px solid;padding-top:14px}a{text-underline-offset:4px}nav{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0}figure{margin:30px 0}img{width:100%}figcaption{font-weight:400}
+</style></head><body>
+<header>Kinetic &nbsp; / &nbsp; Technical report &nbsp; / &nbsp; 27 December 2026</header>
+<main><h1>Limits of Label Voting for Robot Screwdriving Fault Diagnosis</h1>
+<p>Riza Mohamed T</p>
+<nav><a href="fault-audit.pdf">Read the paper (PDF)</a><a href="https://github.com/rizamohamedt/kinetic-fault-audit">Code and data sources</a><a href="results.json">Results</a></nav>
+<h2>Abstract</h2>
+<p>Can a better voting rule meet a target of 92 correct fault diagnoses with at most three false alarms? On 376 previously evaluated robot cycles from AURSAD, five Kinetic classifiers produce just 15 distinct combinations of final labels. Grouping cycles by these combinations gives an exact upper bound for any deterministic rule that sees only the five labels. Even with access to the true labels when choosing the rule, the maximum is 74 of 106 faults at three false alarms. Reaching 92 requires at least 14 false alarms on the 270 normal cycles. One group explains much of the trade-off. All five classifiers report a missing screw on 50 cycles, including 47 missing screws, one damaged screw and two normal cycles. Further gains at the stated budget require information that separates cycles within these groups.</p>
+<figure><img src="frontier.png" alt="The maximum rises from 24 diagnoses at zero false alarms to 74 at three and 92 at fourteen."><figcaption>Maximum number of correct diagnoses out of 106 faults for each false-alarm budget on the 270 normal cycles.</figcaption></figure>
+</main></body></html>

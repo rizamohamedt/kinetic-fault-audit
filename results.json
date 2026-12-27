@@ -1,0 +1,240 @@
+{
+  "models": [
+    "phase",
+    "kernel",
+    "temporal",
+    "knot",
+    "trio"
+  ],
+  "results": {
+    "phase": {
+      "damage": 26,
+      "extra": 16,
+      "missing": 49,
+      "exact": 91,
+      "false_alarms": 17,
+      "flagged": 96
+    },
+    "kernel": {
+      "damage": 23,
+      "extra": 16,
+      "missing": 49,
+      "exact": 88,
+      "false_alarms": 9,
+      "flagged": 91
+    },
+    "temporal": {
+      "damage": 3,
+      "extra": 13,
+      "missing": 47,
+      "exact": 63,
+      "false_alarms": 7,
+      "flagged": 64
+    },
+    "knot": {
+      "damage": 3,
+      "extra": 11,
+      "missing": 48,
+      "exact": 62,
+      "false_alarms": 5,
+      "flagged": 63
+    },
+    "trio": {
+      "damage": 3,
+      "extra": 12,
+      "missing": 48,
+      "exact": 63,
+      "false_alarms": 4,
+      "flagged": 64
+    },
+    "agreement2": {
+      "damage": 23,
+      "extra": 16,
+      "missing": 49,
+      "exact": 88,
+      "false_alarms": 9,
+      "flagged": 91
+    },
+    "agreement3": {
+      "damage": 5,
+      "extra": 13,
+      "missing": 48,
+      "exact": 66,
+      "false_alarms": 7,
+      "flagged": 67
+    },
+    "agreement4": {
+      "damage": 3,
+      "extra": 12,
+      "missing": 48,
+      "exact": 63,
+      "false_alarms": 4,
+      "flagged": 64
+    },
+    "agreement5": {
+      "damage": 1,
+      "extra": 11,
+      "missing": 47,
+      "exact": 59,
+      "false_alarms": 4,
+      "flagged": 60
+    }
+  },
+  "patterns": {
+    "DDDDD": {
+      "D": 1
+    },
+    "DDDNN": {
+      "D": 2,
+      "N": 1
+    },
+    "DDNDD": {
+      "D": 2
+    },
+    "DDNEN": {
+      "N": 1
+    },
+    "DDNNN": {
+      "E": 2,
+      "D": 18
+    },
+    "DNNNN": {
+      "D": 3,
+      "N": 1
+    },
+    "EEEEE": {
+      "E": 11,
+      "N": 2
+    },
+    "EEENE": {
+      "E": 1
+    },
+    "EEENN": {
+      "E": 1,
+      "N": 2
+    },
+    "EENNN": {
+      "E": 3,
+      "N": 1
+    },
+    "ENNNN": {
+      "N": 7,
+      "D": 2
+    },
+    "MMMMM": {
+      "M": 47,
+      "D": 1,
+      "N": 2
+    },
+    "MMNMM": {
+      "M": 1
+    },
+    "MMNNN": {
+      "M": 1
+    },
+    "NNNNN": {
+      "E": 5,
+      "D": 5,
+      "N": 253
+    }
+  },
+  "budgets": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    270
+  ],
+  "ceilings": {
+    "identity": [
+      24,
+      27,
+      71,
+      74,
+      82,
+      85,
+      88,
+      90,
+      90,
+      91,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      93,
+      93,
+      98
+    ],
+    "counts": [
+      24,
+      27,
+      71,
+      74,
+      82,
+      85,
+      88,
+      90,
+      90,
+      91,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      93,
+      93,
+      98
+    ]
+  },
+  "count_patterns": 15,
+  "subset_ceiling_at_three": {
+    "phase": 49,
+    "kernel": 49,
+    "temporal": 50,
+    "knot": 51,
+    "trio": 51,
+    "phase+kernel": 52,
+    "phase+temporal": 52,
+    "phase+knot": 52,
+    "phase+trio": 52,
+    "kernel+temporal": 69,
+    "kernel+knot": 72,
+    "kernel+trio": 52,
+    "temporal+knot": 53,
+    "temporal+trio": 53,
+    "knot+trio": 52,
+    "phase+kernel+temporal": 69,
+    "phase+kernel+knot": 72,
+    "phase+kernel+trio": 55,
+    "phase+temporal+knot": 73,
+    "phase+temporal+trio": 54,
+    "phase+knot+trio": 53,
+    "kernel+temporal+knot": 73,
+    "kernel+temporal+trio": 70,
+    "kernel+knot+trio": 73,
+    "temporal+knot+trio": 54,
+    "phase+kernel+temporal+knot": 73,
+    "phase+kernel+temporal+trio": 70,
+    "phase+kernel+knot+trio": 73,
+    "phase+temporal+knot+trio": 74,
+    "kernel+temporal+knot+trio": 74,
+    "phase+kernel+temporal+knot+trio": 74
+  }
+}
